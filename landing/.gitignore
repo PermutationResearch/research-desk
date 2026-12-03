@@ -1,0 +1,58 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# cloudflare
+.wrangler/
+
+# 原始视频备份（不部署、不提交）
+/1.original.mp4
+
+# IDE / 本地打包产物
+.idea/
+/out.zip
+/out.7z
+
+# 研究聊天每次启动的地址（带一次性的 token），由 npm run chat 生成
+/public/chat.json
+
+# intro audio is copyrighted and is not distributed; drop your own files here
+/public/audio/*.mp3
