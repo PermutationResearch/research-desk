@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --accent: #ceff1c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@font-face {
+  font-family: "MyFont";
+  src: url("/fonts/font.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none; /* 手机上禁止整页滚动 / 回弹 */
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "MyFont", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 胶片颗粒：静态 SVG 噪点，几乎没有性能开销 */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+}
+
+/* 标题字：上亮下暗的金属渐变 */
+.title-ink {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f4f4 45%, #a8a8a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* swarm 开场：光标拍了 RESEARCH 一下，标题被拍扁再弹回来（脚注标同时冒出） */
+.title-boop {
+  transform-origin: 50% 85%;
+  animation: title-boop 0.55s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes title-boop {
+  0%   { transform: scale(1, 1); }
+  16%  { transform: scale(1.05, 0.88); }
+  42%  { transform: scale(0.97, 1.05); }
+  68%  { transform: scale(1.01, 0.99); }
+  100% { transform: scale(1, 1); }
+}
+
+/* 没有 WebGL 时的背景：把 shader 里那三团径向渐变冻成静态版本 */
+.field-fallback {
+  background:
+    radial-gradient(45% 40% at 30% 30%, rgba(148, 183, 255, 0.35), transparent 70%),
+    radial-gradient(40% 35% at 72% 38%, rgba(120, 160, 255, 0.28), transparent 70%),
+    radial-gradient(50% 45% at 55% 72%, rgba(90, 130, 220, 0.22), transparent 70%),
+    #05070c;
+}
